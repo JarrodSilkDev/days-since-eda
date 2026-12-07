@@ -26,9 +26,15 @@
 
   // Longest gap between past incidents = the record to beat
   let record = 0;
+  let recordApprox = false;
   for (let i = 0; i < incidents.length - 1; i++) {
-    record = Math.max(record, Math.floor((incidents[i].when - incidents[i + 1].when) / DAY));
+    const gap = Math.floor((incidents[i].when - incidents[i + 1].when) / DAY);
+    if (gap > record) {
+      record = gap;
+      recordApprox = !!(incidents[i].approx || incidents[i + 1].approx);
+    }
   }
+  const recLabel = (recordApprox ? "~" : "") + record + (record === 1 ? " day" : " days");
 
   function tick() {
     const elapsed = Math.max(0, Date.now() - latest.when);
@@ -46,21 +52,24 @@
     if (incidents.length < 2) {
       rec.textContent = "First recorded incident. A legend begins.";
     } else if (days > record) {
-      rec.textContent = `★ New record! Previous best: ${record} days ★`;
+      rec.textContent = `★ New record! Previous best: ${recLabel} ★`;
       rec.classList.add("record--new");
     } else {
-      rec.textContent = `Record to beat: ${record} days (${record - days} to go)`;
+      const toGo = record - days + 1;
+      rec.textContent = `Record to beat: ${recLabel} (${toGo} more ${toGo === 1 ? "day" : "days"} to beat it)`;
       rec.classList.remove("record--new");
     }
   }
 
-  const fmtDate = d =>
-    d.toLocaleDateString(undefined, { weekday: "long", year: "numeric", month: "long", day: "numeric" }) +
-    " at " + d.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
+  const fmtDate = inc =>
+    inc.approx
+      ? "Around " + inc.when.toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" }) + " (exact date unknown)"
+      : inc.when.toLocaleDateString(undefined, { weekday: "long", year: "numeric", month: "long", day: "numeric" }) +
+        " at " + inc.when.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
 
   // Fill the incident report
   $("report-no").textContent = "#" + String(incidents.length).padStart(3, "0");
-  $("r-date").textContent = fmtDate(latest.when);
+  $("r-date").textContent = fmtDate(latest);
 
   const loc = $("r-location");
   loc.textContent = latest.location || "Undisclosed";
@@ -97,7 +106,9 @@
       num.textContent = "#" + String(no).padStart(3, "0");
       const when = document.createElement("time");
       when.dateTime = inc.when.toISOString();
-      when.textContent = inc.when.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+      when.textContent = inc.approx
+        ? "Date unknown (~" + inc.when.toLocaleDateString(undefined, { month: "short", day: "numeric" }) + ")"
+        : inc.when.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
       const where = [inc.location || "Undisclosed", inc.encounter].filter(Boolean).join(", ");
       head.append(num, when, document.createTextNode(" · " + where));
 

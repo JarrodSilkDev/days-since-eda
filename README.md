@@ -9,6 +9,7 @@ Open `incidents.js` and add an entry to the list:
 ```js
 {
   date: "2026-12-07T21:30",            // local time; "2026-12-07" also works
+  approx: false,                       // optional, true if the date is a best guess
   location: "Mythic+ dungeon, +12 key",
   encounter: "Final boss",             // optional
   witnesses: ["Alice", "Bob"],
