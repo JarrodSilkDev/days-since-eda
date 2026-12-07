@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Days Since Eda's Last Fishing Pole Incident</title>
+  <meta name="description" content="An official safety board tracking the days since Eda last went into combat holding a fishing pole.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎣</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="hazard" aria-hidden="true"></div>
+
+  <!-- Dangling hook, purely decorative -->
+  <svg class="hook" viewBox="0 0 40 220" aria-hidden="true">
+    <line x1="20" y1="0" x2="20" y2="170" />
+    <path d="M20 170 v22 a10 10 0 1 1 -14 -9" />
+    <path class="barb" d="M6 183 l-2 -9 l7 5" />
+  </svg>
+
+  <main>
+    <section class="board" aria-labelledby="board-title">
+      <p class="board-eyebrow">⚠ Safety is our #1 priority ⚠</p>
+      <h1 id="board-title" class="board-line">Eda has gone</h1>
+
+      <div class="counter" aria-live="polite">
+        <span id="days" class="days">--</span>
+      </div>
+
+      <p class="board-line board-line--big"><span id="days-word">days</span> without a<br>fishing pole incident</p>
+      <p class="board-sub">(i.e. entering combat with a fishing pole equipped)</p>
+
+      <p class="ticker" id="ticker">00h 00m 00s</p>
+      <p class="record" id="record"></p>
+    </section>
+
+    <section class="report" aria-labelledby="report-title">
+      <header class="report-head">
+        <h2 id="report-title">Incident Report <span id="report-no"></span></h2>
+        <span class="stamp">Most recent</span>
+      </header>
+
+      <dl class="fields">
+        <div class="field">
+          <dt>Date of incident</dt>
+          <dd id="r-date">—</dd>
+        </div>
+        <div class="field">
+          <dt>Location</dt>
+          <dd id="r-location">—</dd>
+        </div>
+        <div class="field field--wide">
+          <dt>Witnesses</dt>
+          <dd><ul class="witnesses" id="r-witnesses"></ul></dd>
+        </div>
+        <div class="field field--wide">
+          <dt>Description of events</dt>
+          <dd id="r-summary">—</dd>
+        </div>
+        <div class="field field--wide" id="r-outcome-wrap">
+          <dt>Outcome</dt>
+          <dd id="r-outcome">—</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="log" id="log-section" aria-labelledby="log-title" hidden>
+      <h2 id="log-title">Prior incidents on file</h2>
+      <ol class="log-list" id="log"></ol>
+    </section>
+  </main>
+
+  <footer>
+    <p>Reminder: check your main hand before you pull. Fishing poles are not a valid weapon choice.</p>
+  </footer>
+
+  <div class="hazard" aria-hidden="true"></div>
+
+  <script src="incidents.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
